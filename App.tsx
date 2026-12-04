@@ -263,7 +263,7 @@ export default function App() {
 function OrbitalLogo({ size, styles }: { size: number; styles: ReturnType<typeof makeStyles> }) {
   return (
     <View style={[styles.logoCanvas, { width: size, height: size, borderRadius: size / 2 }]}>
-      <View style={[styles.logoHalo, { width: size * 0.88, height: size * 0.88, borderRadius: size, borderColor: styles.logoHalo.borderColor }]} />
+      <View style={[styles.logoHalo, { width: size * 0.88, height: size * 0.88, borderRadius: size }]} />
       <View style={[styles.logoOrbit, { width: size * 0.78, height: size * 0.38, borderRadius: size, transform: [{ rotate: '-42deg' }] }]} />
       <View style={[styles.logoOrbitSecondary, { width: size * 0.78, height: size * 0.38, borderRadius: size, transform: [{ rotate: '42deg' }] }]} />
       <View style={[styles.logoCore, { width: size * 0.28, height: size * 0.28, borderRadius: size }]}><View style={styles.logoCoreDot} /></View>
@@ -346,7 +346,7 @@ function makeStyles(c: Record<keyof typeof palette.dark, string>) {
     featureTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
     featureKicker: { color: c.turquoise, fontSize: 8, letterSpacing: 1.7, fontWeight: '800' },
     featureSpark: { color: c.violet, fontSize: 22 },
-    featureTitle: { color: c.text, fontSize: 21, lineHeight: 27, fontWeight: '750', marginTop: 13 },
+    featureTitle: { color: c.text, fontSize: 21, lineHeight: 27, fontWeight: '700', marginTop: 13 },
     featureBody: { color: c.muted, fontSize: 11, lineHeight: 18, marginTop: 8, maxWidth: 270 },
     featureBottom: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 18, paddingTop: 13, borderTopWidth: 1, borderTopColor: c.line },
     featureLink: { color: c.turquoise, fontSize: 11, fontWeight: '700' },
