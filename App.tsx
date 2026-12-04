@@ -77,7 +77,7 @@ export default function App() {
       <View style={styles.app}>
         <View style={styles.header}>
           <View style={styles.brandRow}>
-            <View style={styles.brandMark}><Text style={styles.brandMarkText}>✦</Text></View>
+            <OrbitalLogo size={42} styles={styles} />
             <View>
               <Text style={styles.brand}>ORVIA</Text>
               <Text style={styles.tagline}>A BETTER WAY TO DISCOVER</Text>
@@ -102,9 +102,14 @@ export default function App() {
           {activeTab === 'For You' && (
             <>
               <View style={styles.hero}>
-                <Text style={styles.eyebrow}>KİŞİSEL KEŞİF ALANIN</Text>
-                <Text style={styles.heroTitle}>Bugün neyi{ '\n' }keşfetmek istersin?</Text>
-                <Text style={styles.heroBody}>Aklındakini anlat. ORVIA, sana uygun seçenekleri bulmana yardımcı olsun.</Text>
+                <View style={styles.heroTopline}>
+                  <View style={styles.liveBadge}><View style={styles.liveDot} /><Text style={styles.liveBadgeText}>SANA ÖZEL • HAZIR</Text></View>
+                  <Text style={styles.heroDate}>KEŞFETMEYE AÇIK BİR GÜN</Text>
+                </View>
+                <View style={styles.heroOrbital}><OrbitalLogo size={118} styles={styles} /></View>
+                <Text style={styles.eyebrow}>MERHABA, DÜNYA</Text>
+                <Text style={styles.heroTitle}>Bugün hayatına{ '\n' }ne katalım?</Text>
+                <Text style={styles.heroBody}>Aklındaki fikri söyle. Sana gerçekten uyan seçenekleri birlikte keşfedelim.</Text>
                 <View style={styles.searchBox}>
                   <Text style={styles.searchSymbol}>⌕</Text>
                   <TextInput
@@ -131,10 +136,10 @@ export default function App() {
 
               <View style={styles.sectionHeader}>
                 <View>
-                  <Text style={styles.sectionTitle}>Keşfetmeye başla</Text>
-                  <Text style={styles.sectionSub}>İlgi alanlarına göre farklı dünyalar</Text>
+                  <Text style={styles.sectionTitle}>Senin dünyan, senin keşfin</Text>
+                  <Text style={styles.sectionSub}>İlgi alanlarına açılan kapılar</Text>
                 </View>
-                <Text style={styles.sectionAccent}>ORVIA ✦</Text>
+                <Text style={styles.sectionAccent}>TÜMÜ ↗</Text>
               </View>
               <View style={styles.categoryGrid}>
                 <CategoryCard icon="▣" title="Teknoloji" detail="Ürünler ve karşılaştırmalar" accent={colors.turquoise} styles={styles} onPress={() => setActiveTab('Discover')} />
@@ -143,6 +148,13 @@ export default function App() {
                 <CategoryCard icon="◎" title="Yakınında" detail="Yerler ve deneyimler" accent={colors.turquoise} styles={styles} onPress={() => setActiveTab('Discover')} />
               </View>
 
+              <View style={styles.featureCard}>
+                <View style={styles.featureGlow} />
+                <View style={styles.featureTop}><Text style={styles.featureKicker}>ORVIA'NIN YAKLAŞIMI</Text><Text style={styles.featureSpark}>✧</Text></View>
+                <Text style={styles.featureTitle}>Sana göre şekillenen{ '\n' }bir keşif deneyimi.</Text>
+                <Text style={styles.featureBody}>Her seçiminde seni biraz daha iyi tanır; önerilerini ihtiyaçlarına göre geliştirir.</Text>
+                <View style={styles.featureBottom}><Text style={styles.featureLink}>Kişisel profilini oluştur</Text><Text style={styles.featureArrow}>↗</Text></View>
+              </View>
               <View style={styles.infoCard}>
                 <View style={styles.orbit}><Text style={styles.orbitGlyph}>✧</Text></View>
                 <View style={styles.infoCopy}>
@@ -183,7 +195,7 @@ export default function App() {
 
           {activeTab === 'Assistant' && (
             <PageIntro title="ORVIA Asistan" subtitle="İhtiyacını doğal bir dille anlat. Birlikte netleştirelim." styles={styles}>
-              <View style={styles.assistantOrb}><Text style={styles.assistantOrbText}>✦</Text></View>
+              <View style={styles.assistantOrb}><OrbitalLogo size={112} styles={styles} /></View>
               <Text style={styles.assistantCaption}>MERAKININ PEŞİNDEN GİT</Text>
               {submittedRequest ? (
                 <View style={styles.requestCard}>
@@ -248,6 +260,18 @@ export default function App() {
   );
 }
 
+function OrbitalLogo({ size, styles }: { size: number; styles: ReturnType<typeof makeStyles> }) {
+  return (
+    <View style={[styles.logoCanvas, { width: size, height: size, borderRadius: size / 2 }]}>
+      <View style={[styles.logoHalo, { width: size * 0.88, height: size * 0.88, borderRadius: size, borderColor: styles.logoHalo.borderColor }]} />
+      <View style={[styles.logoOrbit, { width: size * 0.78, height: size * 0.38, borderRadius: size, transform: [{ rotate: '-42deg' }] }]} />
+      <View style={[styles.logoOrbitSecondary, { width: size * 0.78, height: size * 0.38, borderRadius: size, transform: [{ rotate: '42deg' }] }]} />
+      <View style={[styles.logoCore, { width: size * 0.28, height: size * 0.28, borderRadius: size }]}><View style={styles.logoCoreDot} /></View>
+      <View style={[styles.logoSatellite, { top: size * 0.17, right: size * 0.18 }]} />
+    </View>
+  );
+}
+
 function PageIntro({ title, subtitle, children, styles }: { title: string; subtitle: string; children: React.ReactNode; styles: ReturnType<typeof makeStyles> }) {
   return (
     <View style={styles.page}>
@@ -276,17 +300,28 @@ function makeStyles(c: Record<keyof typeof palette.dark, string>) {
     app: { flex: 1, backgroundColor: c.background },
     header: { height: 66, paddingHorizontal: 22, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
     brandRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-    brandMark: { width: 34, height: 34, borderRadius: 12, backgroundColor: c.surfaceRaised, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: c.line },
-    brandMarkText: { color: c.turquoise, fontSize: 20 },
+    logoCanvas: { alignItems: 'center', justifyContent: 'center', backgroundColor: 'transparent', shadowColor: c.turquoise, shadowOpacity: 0.24, shadowRadius: 18, shadowOffset: { width: 0, height: 0 }, elevation: 5 },
+    logoHalo: { position: 'absolute', borderWidth: 1, borderColor: c.line, backgroundColor: c.surfaceRaised, opacity: 0.9 },
+    logoOrbit: { position: 'absolute', borderWidth: 2, borderColor: c.turquoise, opacity: 0.95 },
+    logoOrbitSecondary: { position: 'absolute', borderWidth: 1.5, borderColor: c.violet, opacity: 0.95 },
+    logoCore: { alignItems: 'center', justifyContent: 'center', backgroundColor: c.surfaceRaised, borderWidth: 1.5, borderColor: c.turquoise, shadowColor: c.turquoise, shadowOpacity: 0.8, shadowRadius: 12, elevation: 6 },
+    logoCoreDot: { width: '32%', height: '32%', borderRadius: 20, backgroundColor: c.turquoise },
+    logoSatellite: { position: 'absolute', width: 7, height: 7, borderRadius: 4, backgroundColor: c.violet, shadowColor: c.violet, shadowOpacity: 0.9, shadowRadius: 7, elevation: 4 },
     brand: { color: c.text, fontSize: 17, fontWeight: '800', letterSpacing: 3 },
     tagline: { color: c.muted, fontSize: 7, letterSpacing: 1.4, marginTop: 2 },
     avatar: { width: 34, height: 34, borderRadius: 17, backgroundColor: c.surfaceRaised, borderWidth: 1, borderColor: c.line, alignItems: 'center', justifyContent: 'center' },
     avatarText: { color: c.violet, fontWeight: '700' },
     content: { flex: 1 },
     contentInner: { paddingHorizontal: 20, paddingBottom: 26 },
-    hero: { paddingTop: 22, paddingBottom: 26 },
+    hero: { paddingTop: 10, paddingBottom: 27 },
+    heroTopline: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 7 },
+    liveBadge: { flexDirection: 'row', alignItems: 'center', gap: 7, paddingHorizontal: 10, paddingVertical: 7, borderRadius: 20, backgroundColor: c.surfaceRaised, borderWidth: 1, borderColor: c.line },
+    liveDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: c.turquoise },
+    liveBadgeText: { color: c.turquoise, fontSize: 8, fontWeight: '800', letterSpacing: 1 },
+    heroDate: { color: c.muted, fontSize: 7, letterSpacing: 1 },
+    heroOrbital: { height: 135, alignItems: 'center', justifyContent: 'center', marginBottom: 7 },
     eyebrow: { color: c.turquoise, fontSize: 10, fontWeight: '800', letterSpacing: 2.2, marginBottom: 12 },
-    heroTitle: { color: c.text, fontSize: 34, lineHeight: 40, fontWeight: '700', letterSpacing: -1 },
+    heroTitle: { color: c.text, fontSize: 35, lineHeight: 41, fontWeight: '800', letterSpacing: -1.25 },
     heroBody: { color: c.muted, fontSize: 14, lineHeight: 21, marginTop: 12, maxWidth: 310 },
     searchBox: { minHeight: 56, marginTop: 22, paddingLeft: 15, paddingRight: 7, borderRadius: 18, borderWidth: 1, borderColor: c.line, backgroundColor: c.input, flexDirection: 'row', alignItems: 'center' },
     searchSymbol: { color: c.turquoise, fontSize: 25, marginRight: 8 },
@@ -301,11 +336,21 @@ function makeStyles(c: Record<keyof typeof palette.dark, string>) {
     sectionSub: { color: c.muted, fontSize: 11, marginTop: 4 },
     sectionAccent: { color: c.violet, fontSize: 9, fontWeight: '700', letterSpacing: 1 },
     categoryGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 11 },
-    categoryCard: { width: '48%', minHeight: 132, flexGrow: 1, padding: 15, borderRadius: 19, backgroundColor: c.surface, borderWidth: 1, borderColor: c.line },
-    categoryIcon: { fontSize: 23, marginBottom: 12 },
+    categoryCard: { width: '48%', minHeight: 145, flexGrow: 1, padding: 16, borderRadius: 22, backgroundColor: c.surface, borderWidth: 1, borderColor: c.line, overflow: 'hidden' },
+    categoryIcon: { fontSize: 22, marginBottom: 17, width: 42, height: 42, textAlign: 'center', textAlignVertical: 'center', borderRadius: 14, backgroundColor: c.surfaceRaised, overflow: 'hidden' },
     categoryTitle: { color: c.text, fontSize: 14, fontWeight: '700' },
     categoryDetail: { color: c.muted, fontSize: 10, lineHeight: 15, marginTop: 5, maxWidth: 130 },
     cardArrow: { position: 'absolute', right: 14, top: 13, fontSize: 15 },
+    featureCard: { marginTop: 20, padding: 20, borderRadius: 24, backgroundColor: c.surfaceRaised, borderWidth: 1, borderColor: c.line, overflow: 'hidden' },
+    featureGlow: { position: 'absolute', width: 150, height: 150, borderRadius: 75, right: -55, top: -70, backgroundColor: c.violet, opacity: 0.10 },
+    featureTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+    featureKicker: { color: c.turquoise, fontSize: 8, letterSpacing: 1.7, fontWeight: '800' },
+    featureSpark: { color: c.violet, fontSize: 22 },
+    featureTitle: { color: c.text, fontSize: 21, lineHeight: 27, fontWeight: '750', marginTop: 13 },
+    featureBody: { color: c.muted, fontSize: 11, lineHeight: 18, marginTop: 8, maxWidth: 270 },
+    featureBottom: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 18, paddingTop: 13, borderTopWidth: 1, borderTopColor: c.line },
+    featureLink: { color: c.turquoise, fontSize: 11, fontWeight: '700' },
+    featureArrow: { color: c.violet, fontSize: 18 },
     infoCard: { flexDirection: 'row', alignItems: 'center', gap: 14, marginTop: 18, padding: 16, borderRadius: 19, backgroundColor: c.surfaceRaised, borderWidth: 1, borderColor: c.line },
     orbit: { width: 48, height: 48, borderRadius: 24, borderWidth: 1, borderColor: c.violet, alignItems: 'center', justifyContent: 'center' },
     orbitGlyph: { color: c.turquoise, fontSize: 25 },
@@ -327,7 +372,7 @@ function makeStyles(c: Record<keyof typeof palette.dark, string>) {
     permissionIcon: { color: c.turquoise, fontSize: 43, marginBottom: 12 },
     locationInput: { alignSelf: 'stretch', marginTop: 18, borderWidth: 1, borderColor: c.line, borderRadius: 13, padding: 14, color: c.text, backgroundColor: c.input },
     smallNote: { color: c.muted, fontSize: 10, lineHeight: 15, marginTop: 12, textAlign: 'center' },
-    assistantOrb: { width: 118, height: 118, alignSelf: 'center', borderRadius: 59, borderWidth: 1, borderColor: c.violet, backgroundColor: c.surfaceRaised, alignItems: 'center', justifyContent: 'center' },
+    assistantOrb: { width: 150, height: 150, alignSelf: 'center', borderRadius: 75, borderWidth: 1, borderColor: c.violet, backgroundColor: c.surfaceRaised, alignItems: 'center', justifyContent: 'center', shadowColor: c.turquoise, shadowOpacity: 0.24, shadowRadius: 24, shadowOffset: { width: 0, height: 0 }, elevation: 7 },
     assistantOrbText: { color: c.turquoise, fontSize: 54 },
     assistantCaption: { color: c.violet, fontSize: 9, letterSpacing: 2, fontWeight: '800', textAlign: 'center', marginTop: 3 },
     assistantHint: { color: c.muted, fontSize: 13, textAlign: 'center', lineHeight: 20, marginVertical: 12 },
