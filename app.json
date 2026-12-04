@@ -1,0 +1,20 @@
+{
+  "expo": {
+    "name": "ORVIA",
+    "slug": "orvia",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "android": {
+      "package": "com.orvia.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#101326"
+      }
+    },
+    "ios": {
+      "bundleIdentifier": "com.orvia.app",
+      "supportsTablet": true
+    }
+  }
+}
