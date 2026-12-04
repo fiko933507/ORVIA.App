@@ -137,10 +137,10 @@ export default function App() {
                 <Text style={styles.sectionAccent}>ORVIA ✦</Text>
               </View>
               <View style={styles.categoryGrid}>
-                <CategoryCard icon="▣" title="Teknoloji" detail="Ürünler ve karşılaştırmalar" accent={colors.turquoise} styles={styles} />
-                <CategoryCard icon="▤" title="Kitaplar" detail="Yeni fikirler ve hikâyeler" accent={colors.violet} styles={styles} />
-                <CategoryCard icon="▷" title="Film & Dizi" detail="İzlemeye değer keşifler" accent={colors.violet} styles={styles} />
-                <CategoryCard icon="◎" title="Yakınında" detail="Yerler ve deneyimler" accent={colors.turquoise} styles={styles} />
+                <CategoryCard icon="▣" title="Teknoloji" detail="Ürünler ve karşılaştırmalar" accent={colors.turquoise} styles={styles} onPress={() => setActiveTab('Discover')} />
+                <CategoryCard icon="▤" title="Kitaplar" detail="Yeni fikirler ve hikâyeler" accent={colors.violet} styles={styles} onPress={() => setActiveTab('Discover')} />
+                <CategoryCard icon="▷" title="Film & Dizi" detail="İzlemeye değer keşifler" accent={colors.violet} styles={styles} onPress={() => setActiveTab('Discover')} />
+                <CategoryCard icon="◎" title="Yakınında" detail="Yerler ve deneyimler" accent={colors.turquoise} styles={styles} onPress={() => setActiveTab('Discover')} />
               </View>
 
               <View style={styles.infoCard}>
@@ -161,10 +161,10 @@ export default function App() {
                 <TouchableOpacity onPress={submitRequest} style={styles.sendButton}><Text style={styles.sendText}>↑</Text></TouchableOpacity>
               </View>
               <View style={styles.categoryGrid}>
-                <CategoryCard icon="▣" title="Teknoloji" detail="Cihazlar, özellikler, seçimler" accent={colors.turquoise} styles={styles} />
-                <CategoryCard icon="▤" title="Kitaplar" detail="Okuma listeni oluştur" accent={colors.violet} styles={styles} />
-                <CategoryCard icon="▷" title="Film & Dizi" detail="Sonraki favorini bul" accent={colors.violet} styles={styles} />
-                <CategoryCard icon="✧" title="Yaşam" detail="Yeni fikirler ve hobiler" accent={colors.turquoise} styles={styles} />
+                <CategoryCard icon="▣" title="Teknoloji" detail="Cihazlar, özellikler, seçimler" accent={colors.turquoise} styles={styles} onPress={() => setActiveTab('Discover')} />
+                <CategoryCard icon="▤" title="Kitaplar" detail="Okuma listeni oluştur" accent={colors.violet} styles={styles} onPress={() => setActiveTab('Discover')} />
+                <CategoryCard icon="▷" title="Film & Dizi" detail="Sonraki favorini bul" accent={colors.violet} styles={styles} onPress={() => setActiveTab('Discover')} />
+                <CategoryCard icon="✧" title="Yaşam" detail="Yeni fikirler ve hobiler" accent={colors.turquoise} styles={styles} onPress={() => setActiveTab('Discover')} />
               </View>
             </PageIntro>
           )}
@@ -259,9 +259,9 @@ function PageIntro({ title, subtitle, children, styles }: { title: string; subti
   );
 }
 
-function CategoryCard({ icon, title, detail, accent, styles }: { icon: string; title: string; detail: string; accent: string; styles: ReturnType<typeof makeStyles> }) {
+function CategoryCard({ icon, title, detail, accent, styles, onPress }: { icon: string; title: string; detail: string; accent: string; styles: ReturnType<typeof makeStyles>; onPress: () => void }) {
   return (
-    <TouchableOpacity style={styles.categoryCard} activeOpacity={0.82}>
+    <TouchableOpacity onPress={onPress} style={styles.categoryCard} activeOpacity={0.82} accessibilityRole="button" accessibilityLabel={`${title} keşfet`}>
       <Text style={[styles.categoryIcon, { color: accent }]}>{icon}</Text>
       <Text style={styles.categoryTitle}>{title}</Text>
       <Text style={styles.categoryDetail}>{detail}</Text>
@@ -270,7 +270,7 @@ function CategoryCard({ icon, title, detail, accent, styles }: { icon: string; t
   );
 }
 
-function makeStyles(c: typeof palette.dark) {
+function makeStyles(c: Record<keyof typeof palette.dark, string>) {
   return StyleSheet.create({
     safe: { flex: 1, backgroundColor: c.background },
     app: { flex: 1, backgroundColor: c.background },
